@@ -17,6 +17,7 @@ object ExpenseValidator {
     ): ExpenseErrors = ExpenseErrors(
         amount = amountText.toLongOrNull()
             ?.takeIf { it <= 0 }
-            ?.let { "The amount must be more than zero." }
+            ?.let { "The amount must be more than zero." },
+        participants = if (participantIds.isEmpty()) "Choose at least one participant." else null
     )
 }
