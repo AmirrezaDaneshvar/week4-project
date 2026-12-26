@@ -22,6 +22,7 @@ object GroupStore {
     private val groups: SnapshotStateList<Group> = mutableStateListOf()
 
     fun allGroups(): List<Group> = groups
+    fun clear() = groups.clear()
 
     fun groupById(id: String): Group? = groups.firstOrNull { it.id == id }
 

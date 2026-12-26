@@ -6,9 +6,15 @@ import org.junit.Assert.assertNotNull
 import org.junit.FixMethodOrder
 import org.junit.Test
 import org.junit.runners.MethodSorters
+import org.junit.Before
 
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 class GroupStoreOrderTest {
+
+    @Before
+    fun resetStore() {
+        GroupStore.clear()
+    }
 
     @Test
     fun createGroup_canBeFoundById() {
