@@ -14,5 +14,9 @@ object ExpenseValidator {
         payerId: String?,
         participantIds: List<String>,
         members: List<Member>
-    ): ExpenseErrors = ExpenseErrors() // stub: no rules yet
+    ): ExpenseErrors = ExpenseErrors(
+        amount = amountText.toLongOrNull()
+            ?.takeIf { it <= 0 }
+            ?.let { "The amount must be more than zero." }
+    )
 }
