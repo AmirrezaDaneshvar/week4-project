@@ -38,6 +38,15 @@ object GroupStore {
         return member
     }
 
+    fun removeMember(groupId: String, memberId: String) {
+        updateGroup(groupId) { group ->
+            val involved = group.expenses.any { expense ->
+                expense.paidById == memberId || memberId in expense.participantIds
+            }
+            if (involved) group else group.copy(members = group.members.filterNot { it.id == memberId })
+        }
+    }
+
     fun addExpense(groupId: String, expense: Expense) {
         updateGroup(groupId) { it.copy(expenses = it.expenses + expense) }
     }

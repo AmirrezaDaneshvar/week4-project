@@ -100,6 +100,18 @@ private fun MembersSection(group: Group) {
             modifier = Modifier.testTag("memberList"),
             style = MaterialTheme.typography.bodyLarge
         )
+        group.members.forEach { member ->
+            val involved = group.expenses.any { expense ->
+                expense.paidById == member.id || member.id in expense.participantIds
+            }
+            if (!involved) {
+                SecondaryButton(
+                    text = "Remove ${member.name}",
+                    onClick = { GroupStore.removeMember(group.id, member.id) },
+                    modifier = Modifier.testTag("removeMember_${member.name}")
+                )
+            }
+        }
     }
     TextInput(
         label = "Member name",
