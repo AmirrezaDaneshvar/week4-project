@@ -17,9 +17,10 @@ object ExpenseValidator {
     ): ExpenseErrors = ExpenseErrors(
         title = if (title.isBlank()) "Enter a title." else null,
         payer = if (payerId == null) "Choose who paid." else null,
-        amount = amountText.toLongOrNull()
-            ?.takeIf { it <= 0 }
-            ?.let { "The amount must be more than zero." },
+        amount = if (amountText.isBlank()) "Enter an amount."
+            else amountText.toLongOrNull()
+                ?.takeIf { it <= 0 }
+                ?.let { "The amount must be more than zero." },
         participants = if (participantIds.isEmpty()) "Choose at least one participant." else null
     )
 }
