@@ -58,4 +58,14 @@ class ExpenseValidatorTest {
         )
         assertNotNull(errors.amount)
     }
+
+    @Test
+    fun validate_tooLargeAmount_returnsAmountError() {
+        val errors = ExpenseValidator.validate(
+            title = "Taxi", amountText = "99999999999999999999",
+            payerId = sara.id, participantIds = listOf(sara.id),
+            members = members
+        )
+        assertNotNull(errors.amount)
+    }
 }
