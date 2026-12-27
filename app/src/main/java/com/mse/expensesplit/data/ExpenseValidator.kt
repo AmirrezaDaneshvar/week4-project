@@ -15,6 +15,7 @@ object ExpenseValidator {
         participantIds: List<String>,
         members: List<Member>
     ): ExpenseErrors = ExpenseErrors(
+        title = if (title.isBlank()) "Enter a title." else null,
         amount = amountText.toLongOrNull()
             ?.takeIf { it <= 0 }
             ?.let { "The amount must be more than zero." },
